@@ -24,6 +24,11 @@ def root():
     return FileResponse(html_path)
 
 
+@app.get('/health')
+def health():
+    return {'status': 'ok'}
+
+
 @app.post('/generate')
 def generate(body: Body):
     """
